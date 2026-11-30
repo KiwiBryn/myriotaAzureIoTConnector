@@ -33,10 +33,10 @@ using Microsoft.Extensions.Options;
 
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector
 {
-   internal partial class DeviceConnectionCache(ILoggerFactory loggerFactory, IOptions<Models.AzureIoT> azureIoTSettings, IOptions<Models.PayloadformatterSettings> payloadformatterSettings, IDownlinkMethodProcessor downlinkMessageProcessor, IMyriotaModuleAPI myriotaModuleAPI) : IDeviceConnectionCache
+   internal partial class DeviceConnectionCache(ILoggerFactory loggerFactory, IOptions<Models.AzureIoTHub> IoTHubSettings, IOptions<Models.PayloadformatterSettings> payloadformatterSettings, IDownlinkMethodProcessor downlinkMessageProcessor, IMyriotaModuleAPI myriotaModuleAPI) : IDeviceConnectionCache
    {
       private readonly ILogger _logger = loggerFactory.CreateLogger<UplinkMessageProcessor>();
-      private readonly Models.AzureIoT _azureIoTSettings = azureIoTSettings.Value;
+      private readonly Models.AzureIoTHub _IoTHubSettings = IoTHubSettings.Value;
       private readonly Models.PayloadformatterSettings _payloadformatterSettings = payloadformatterSettings.Value;
       private readonly IDownlinkMethodProcessor _downlinkMessageProcessor = downlinkMessageProcessor;
       private readonly IMyriotaModuleAPI _myriotaModuleAPI = myriotaModuleAPI;
@@ -52,30 +52,18 @@ namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector
       {
          Models.DeviceConnectionContext context;
 
-         switch (_azureIoTSettings.ApplicationType)
+         switch (_IoTHubSettings.ConnectionType)
          {
-            case Models.ApplicationType.IoTHub:
-               switch (_azureIoTSettings.IoTHub.ConnectionType)
-               {
-                  case Models.AzureIotHubConnectionType.DeviceConnectionString:
-                     context = await _deviceConnectionCache.GetOrAddAsync(terminalId, (ICacheEntry x) => DeviceConnectionStringConnectAsync(terminalId, item, cancellationToken), memoryCacheEntryOptions);
-                     break;
-                  case Models.AzureIotHubConnectionType.DeviceProvisioningService:
-                     context = await _deviceConnectionCache.GetOrAddAsync(terminalId, (ICacheEntry x) => DeviceProvisioningServiceConnectAsync(terminalId, item, _azureIoTSettings.IoTHub.DeviceProvisioningService, cancellationToken), memoryCacheEntryOptions);
-                     break;
-                  default:
-                     _logger.LogError("Uplink- Azure IoT Hub ConnectionType unknown {ConnectionType}", _azureIoTSettings.IoTHub.ConnectionType);
-
-                     throw new NotImplementedException("AzureIoT Hub unsupported ConnectionType");
-               }
+            case Models.ConnectionType.DeviceConnectionString:
+               context = await _deviceConnectionCache.GetOrAddAsync(terminalId, (ICacheEntry x) => DeviceConnectionStringConnectAsync(terminalId, item, cancellationToken), memoryCacheEntryOptions);
                break;
-            case Models.ApplicationType.IoTCentral:
-               context = await _deviceConnectionCache.GetOrAddAsync(terminalId, (ICacheEntry x) => DeviceProvisioningServiceConnectAsync(terminalId, item, _azureIoTSettings.IoTCentral.DeviceProvisioningService, cancellationToken), memoryCacheEntryOptions);
+            case Models.ConnectionType.DeviceProvisioningService:
+               context = await _deviceConnectionCache.GetOrAddAsync(terminalId, (ICacheEntry x) => DeviceProvisioningServiceConnectAsync(terminalId, item, _IoTHubSettings.DeviceProvisioningService, cancellationToken), memoryCacheEntryOptions);
                break;
             default:
-               _logger.LogError("Uplink- Azure IoT ApplicationType unknown {ApplicationType}", _azureIoTSettings.ApplicationType);
+               _logger.LogError("Uplink- IoT Hub ConnectionType unknown {ConnectionType}", _IoTHubSettings.ConnectionType);
 
-               throw new NotImplementedException("AzureIoT Hub unsupported ApplicationType");
+               throw new NotImplementedException("AzureIoT Hub unsupported ConnectionType");
          }
 
          await context.DeviceClient.SetMethodDefaultHandlerAsync(_downlinkMessageProcessor.MethodHandler, context, cancellationToken);
@@ -91,7 +79,7 @@ namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector
 
          if (!item.Attributes.TryGetValue("DtdlModelId", out string? dtdlModelId))
          {
-            dtdlModelId = _azureIoTSettings.DtdlModelId;
+            dtdlModelId = _IoTHubSettings.DtdlModelId;
          }
 
          if (!item.Attributes.TryGetValue("UplinkDefault", out string? payloadFormatterUplink))
@@ -121,17 +109,17 @@ namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector
             PayloadFormatterDownlink = payloadFormatterDownlink,
             Attibutes = new Dictionary<string, string>(item.Attributes),
 
-            DeviceClient = DeviceClient.CreateFromConnectionString(_azureIoTSettings.IoTHub.ConnectionString, terminalId, Constants.TransportSettings, clientOptions),
+            DeviceClient = DeviceClient.CreateFromConnectionString(_IoTHubSettings.ConnectionString, terminalId, Constants.TransportSettings, clientOptions),
          };
       }
 
-      private async Task<Models.DeviceConnectionContext> DeviceProvisioningServiceConnectAsync(string terminalId, Models.Item item, Models.AzureDeviceProvisioningService deviceProvisioningService, CancellationToken cancellationToken)
+      private async Task<Models.DeviceConnectionContext> DeviceProvisioningServiceConnectAsync(string terminalId, Models.Item item, Models.DeviceProvisioningService deviceProvisioningService, CancellationToken cancellationToken)
       {
          item ??= await _myriotaModuleAPI.GetAsync(terminalId, cancellationToken);
 
          if (!item.Attributes.TryGetValue("DtdlModelId", out string? dtdlModelId))
          {
-            dtdlModelId = _azureIoTSettings.DtdlModelId;
+            dtdlModelId = _IoTHubSettings.DtdlModelId;
          }
 
          if (!item.Attributes.TryGetValue("PayloadFormatterUplink", out string? payloadFormatterUplink))

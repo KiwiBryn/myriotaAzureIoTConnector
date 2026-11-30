@@ -23,28 +23,21 @@ using Newtonsoft.Json.Converters;
 
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector.Models
 {
-   public enum ApplicationType
-   {
-      Undefined = 0,
-      IoTHub,
-      IoTCentral
-   }
-
-   public class AzureIoT
+   public class AzureIoTHub
    {
       [JsonConverter(typeof(StringEnumConverter))]
-      public ApplicationType ApplicationType { get; set; }
+      public ConnectionType ConnectionType { get; set; }
 
-      public AzureIotHub IoTHub { get; set; }
+      public string ConnectionString { get; set; } = string.Empty;
 
-      public AzureIoTCentral IoTCentral { get; set; }
+      public DeviceProvisioningService DeviceProvisioningService { get; set; }
 
       public CaseInsensitiveDictionary<Method> Methods { get; set; }
 
       public string DtdlModelId { get; set; } = string.Empty;
    }
 
-   public enum AzureIotHubConnectionType
+   public enum ConnectionType
    {
       Undefined = 0,
       DeviceConnectionString,
@@ -58,16 +51,6 @@ namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector.Models
       }
    }
 
-   public class AzureIotHub
-   {
-      [JsonConverter(typeof(StringEnumConverter))]
-      public AzureIotHubConnectionType ConnectionType { get; set; }
-
-      public string ConnectionString { get; set; } = string.Empty;
-
-      public AzureDeviceProvisioningService DeviceProvisioningService { get; set; }
-   }
-
    public class Method
    {
       public string Formatter { get; set; } = string.Empty;
@@ -75,12 +58,7 @@ namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector.Models
       public string Payload { get; set; } = string.Empty;
    }
 
-   public class AzureIoTCentral
-   {
-      public AzureDeviceProvisioningService DeviceProvisioningService { get; set; }
-   }
-
-   public class AzureDeviceProvisioningService
+   public class DeviceProvisioningService
    {
       public string GlobalDeviceEndpoint { get; set; } = string.Empty;
 

@@ -30,9 +30,9 @@ using PayloadFormatter;
 
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector
 {
-   internal class DownlinkMethodProcessor(ILogger<DownlinkMethodProcessor> _logger, IOptions<Models.AzureIoT> azureIoTSettings, IPayloadFormatterCache _payloadFormatterCache, IMyriotaModuleAPI _myriotaModuleAPI) : IDownlinkMethodProcessor
+   internal class DownlinkMethodProcessor(ILogger<DownlinkMethodProcessor> _logger, IOptions<Models.AzureIoTHub> azureIoTSettings, IPayloadFormatterCache _payloadFormatterCache, IMyriotaModuleAPI _myriotaModuleAPI) : IDownlinkMethodProcessor
    {
-      private readonly Models.AzureIoT _azureIoTSettings = azureIoTSettings.Value;
+      private readonly Models.AzureIoTHub _azureIoTSettings = azureIoTSettings.Value;
 
       public async Task<MethodResponse> MethodHandler(MethodRequest methodRequest, object userContext)
       {
@@ -51,13 +51,13 @@ namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector
             {
                payloadFormatterName = method.Formatter;
 
-               _logger.LogInformation("Downlink- TerminalID:{TermimalId} RequestID:{requestId} Method formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
+               _logger.LogInformation("Downlink- TerminalID:{TerminalId} RequestID:{requestId} Method formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
             }
             else
             {
                payloadFormatterName = context.PayloadFormatterDownlink;
 
-               _logger.LogInformation("Downlink- TerminalID:{TermimalId} RequestID:{requestId} Context formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
+               _logger.LogInformation("Downlink- TerminalID:{TerminalId} RequestID:{requestId} Context formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
             }
 
             // Display methodRequest.Data as Hex
