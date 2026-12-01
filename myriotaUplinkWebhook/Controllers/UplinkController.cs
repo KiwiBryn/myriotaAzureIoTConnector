@@ -16,7 +16,7 @@ public class UplinkController(QueueServiceClient queueServiceClient, ILogger<Upl
       try
       {
          // Could of used AutoMapper but didn't seem worth it for one place
-         Models.UplinkPayloadQueueDto payloadQueue = new Models.UplinkPayloadQueueDto
+         Models.UplinkPayloadQueueDto payloadQueue = new()
          {
             EndpointRef = payloadWeb.EndpointRef,
             PayloadReceivedAtUtc = DateTime.UnixEpoch.AddSeconds(payloadWeb.Timestamp),
@@ -24,7 +24,7 @@ public class UplinkController(QueueServiceClient queueServiceClient, ILogger<Upl
             Id = payloadWeb.Id,
             Data = new Models.QueueData
             {
-               Packets = new System.Collections.Generic.List<Models.QueuePacket>()
+               Packets = []
             },
             CertificateUrl = new Uri(payloadWeb.CertificateUrl),
             Signature = payloadWeb.Signature

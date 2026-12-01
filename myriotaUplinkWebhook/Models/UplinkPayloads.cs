@@ -1,6 +1,6 @@
 ﻿// Copyright (c) August 2024, devMobile Software, MIT License
 //
-// Used new Visual Studio feature "Edit->Paste Special->Paste JSON as Clases" functionality
+// Used new Visual Studio feature "Edit->Paste Special->Paste JSON as Classes" functionality
 //
 namespace devMobile.IoT.myriotaAzureIoTConnector.myriota.UplinkWebhook.Models;
 
