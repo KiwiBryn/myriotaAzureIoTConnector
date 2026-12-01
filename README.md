@@ -1,8 +1,8 @@
 # Myriota Azure IoT Identity Translation Gateway
 
-[![BuiltWithDot.Net shield](https://builtwithdot.net/project/5738/azure-iot-cloud-services-satellite-connectivity-with-myriota/badge)](https://builtwithdot.net/project/5738/azure-iot-cloud-services-satellite-connectivity-with-myriota)
+An Azure IoT Cloud Identity Translation gateway for the [Myriota](https://myriota.com/) Satellite IoT service with [Azure IoT Hub](https://azure.microsoft.com/en-us/products/iot-hub/?WT.mc_id=IoT-MVP-5001375), [Azure IoT Hub Device Provisoning Service](https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps?WT.mc_id=IoT-MVP-5001375) and uplink messaging.
 
-An Azure IoT Cloud Identity Translation gateway for the [Myriota](https://myriota.com/) Satellite IoT service with [Azure IoT Hub](https://azure.microsoft.com/en-us/products/iot-hub/?WT.mc_id=IoT-MVP-5001375), [Azure IoT Central](https://azure.microsoft.com/en-us/products/iot-central/?WT.mc_id=IoT-MVP-5001375), [Azure IoT Hub Device Provisoning Service](https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps?WT.mc_id=IoT-MVP-5001375) and uplink messaging.
+All Support For [Azure IoT Central](https://learn.microsoft.com/en-us/azure/iot-central/core/iot-central-evolution) has been removed
 
 ![Azure IoT Identity Translation Gateway Archiecture](MyriotaAzureIoTHubConnectorV1.png)
 
@@ -22,7 +22,7 @@ The repo has the source code for the series of blog posts written as I built the
 12. [Downlink logging refactor](http://blog.devmobile.co.nz/2023/11/28/myriota-connector-azure-iot-hub-downlink-logging-refactor/)
 13. [Azure IoT Hub Downlink Methods](http://blog.devmobile.co.nz/2023/12/21/myriota-connector-azure-iot-hub-downlink-methods/)
 14. [Azure IoT Central Downlink Methods](http://blog.devmobile.co.nz/2024/01/05/myriota-connector-azure-iot-central-downlink-methods/)
+15. [Myriota Connector – removing Azure IoT Central (RIP)](https://blog.devmobile.co.nz/2026/12/01/myriota-connector-removing-azure-iot-central-rip/)
 
 ![Azure IoT Hub Telemetry Uplink](AzureIoTExplorerLelemetry.png)
 
-![Azure IoT Central Telemetry Uplink](AzureIoTCentralUplink.png)
