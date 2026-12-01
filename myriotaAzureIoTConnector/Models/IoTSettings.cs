@@ -2,27 +2,6 @@
 //
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector.Models;
 
-public enum ApplicationType
-{
-   Undefined = 0,
-   IoTHub,
-   IoTCentral
-}
-
-public class AzureIoT
-{
-   [JsonConverter(typeof(JsonStringEnumConverter))]
-   public ApplicationType ApplicationType { get; set; }
-
-   public AzureIotHub IoTHub { get; set; }
-
-   public AzureIoTCentral IoTCentral { get; set; }
-
-   public CaseInsensitiveDictionary<Method> Methods { get; set; }
-
-   public string DtdlModelId { get; set; } = string.Empty;
-}
-
 public enum AzureIotHubConnectionType
 {
    Undefined = 0,
@@ -45,6 +24,12 @@ public class AzureIotHub
    public string ConnectionString { get; set; } = string.Empty;
 
    public AzureDeviceProvisioningService DeviceProvisioningService { get; set; }
+
+   public string DtdlModelId { get; set; } = string.Empty;
+}
+
+public class Methods : CaseInsensitiveDictionary<Method>
+{
 }
 
 public class Method
@@ -52,11 +37,6 @@ public class Method
    public string Formatter { get; set; } = string.Empty;
 
    public string Payload { get; set; } = string.Empty;
-}
-
-public class AzureIoTCentral
-{
-   public AzureDeviceProvisioningService DeviceProvisioningService { get; set; }
 }
 
 public class AzureDeviceProvisioningService
