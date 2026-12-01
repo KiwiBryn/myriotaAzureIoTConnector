@@ -8,5 +8,5 @@ public interface IPayloadFormatterCache
 {
    public Task<IFormatterUplink> UplinkGetAsync(string payloadFormatter, CancellationToken cancellationToken);
 
-   public Task<IFormatterDownlink> DownlinkGetAsync(string payloadFormatter, CancellationToken cancellationToken = default(CancellationToken));
+   public Task<IFormatterDownlink> DownlinkGetAsync(string payloadFormatter, CancellationToken cancellationToken = default);
 }
