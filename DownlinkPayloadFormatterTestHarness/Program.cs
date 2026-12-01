@@ -78,7 +78,7 @@ internal class Program
       }
       catch (Exception ex)
       {
-         Console.WriteLine($"evalulatorDownlink.Evaluate failed Exception:{ex}");
+         Console.WriteLine($"evaluatorDownlink.Evaluate failed Exception:{ex}");
       }
    }
 }
