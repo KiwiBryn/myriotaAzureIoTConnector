@@ -11,6 +11,7 @@ internal class Program
       builder.ConfigureFunctionsWorkerDefaults()
          .ConfigureAppConfiguration(c =>
          {
+            c.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
             c.AddUserSecrets<Program>(optional: true, reloadOnChange: false);
             c.AddEnvironmentVariables();
          })
@@ -21,12 +22,25 @@ internal class Program
         })
         .ConfigureServices((hostContext, services) =>
         {
-           services.AddOptions<Models.AzureIoT>().Configure<IConfiguration>((settings, configuration) =>
+           services.AddOptions<Models.AzureIotHub>().Configure<IConfiguration>((settings, configuration) =>
            {
-              configuration.GetSection("AzureIoT").Bind(settings);
+              configuration.GetSection("AzureIoTHub").Bind(settings);
            });
+           services.AddOptions<Models.Methods>().Configure<IConfiguration>((settings, configuration) =>
+           {
+              configuration.GetSection("Methods").Bind(settings);
+           });
+           services.AddOptions<Models.PayloadFormatterSettings>().Configure<IConfiguration>((settings, configuration) =>
+           {
+              configuration.GetSection("PayloadFormatter").Bind(settings);
+           });
+           services.AddOptions<Models.MyriotaSettings>().Configure<IConfiguration>((settings, configuration) =>
+           {
+              configuration.GetSection("Myriota").Bind(settings);
+           });
+
            services.AddSingleton<IDeviceConnectionCache, DeviceConnectionCache>();
-           services.AddOptions<Models.PayloadformatterSettings>().Configure<IConfiguration>((settings, configuration) =>
+           services.AddOptions<Models.PayloadFormatterSettings>().Configure<IConfiguration>((settings, configuration) =>
            {
               configuration.GetSection("PayloadFormatters").Bind(settings);
            });

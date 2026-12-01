@@ -5,9 +5,9 @@ using PayloadFormatter;
 
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector;
 
-public class PayloadFormatterCache(IOptions<Models.PayloadformatterSettings> payloadformatterSettings, BlobServiceClient blobServiceClient) : IPayloadFormatterCache
+public class PayloadFormatterCache(IOptions<Models.PayloadFormatterSettings> payloadFormatterSettings, BlobServiceClient blobServiceClient) : IPayloadFormatterCache
 {
-   private readonly Models.PayloadformatterSettings _payloadformatterSettings = payloadformatterSettings.Value;
+   private readonly Models.PayloadFormatterSettings _payloadFormatterSettings = payloadFormatterSettings.Value;
    private readonly BlobServiceClient _blobServiceClient = blobServiceClient;
 
    private readonly static LazyCache.CachingService _payloadFormatters = new();
@@ -21,7 +21,7 @@ public class PayloadFormatterCache(IOptions<Models.PayloadformatterSettings> pay
 
    private async Task<IFormatterUplink> UplinkLoadAsync(string payloadFormatter, CancellationToken cancellationToken)
    {
-      BlobClient blobClient = _blobServiceClient.GetBlobContainerClient(_payloadformatterSettings.UplinkContainer).GetBlobClient(payloadFormatter);
+      BlobClient blobClient = _blobServiceClient.GetBlobContainerClient(_payloadFormatterSettings.UplinkContainer).GetBlobClient(payloadFormatter);
 
       BlobDownloadResult downloadResult = await blobClient.DownloadContentAsync(cancellationToken);
 
@@ -37,7 +37,7 @@ public class PayloadFormatterCache(IOptions<Models.PayloadformatterSettings> pay
 
    private async Task<IFormatterDownlink> DownlinkLoadAsync(string payloadFormatter, CancellationToken cancellationToken)
    {
-      BlobClient blobClient = _blobServiceClient.GetBlobContainerClient(_payloadformatterSettings.DownlinkContainer).GetBlobClient(payloadFormatter);
+      BlobClient blobClient = _blobServiceClient.GetBlobContainerClient(_payloadFormatterSettings.DownlinkContainer).GetBlobClient(payloadFormatter);
 
       BlobDownloadResult downloadResult = await blobClient.DownloadContentAsync(cancellationToken);
 

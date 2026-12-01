@@ -5,9 +5,9 @@ using PayloadFormatter;
 
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector;
 
-internal class DownlinkMethodProcessor(ILogger<DownlinkMethodProcessor> _logger, IOptions<Models.AzureIoT> azureIoTSettings, IPayloadFormatterCache _payloadFormatterCache, IMyriotaModuleAPI _myriotaModuleAPI) : IDownlinkMethodProcessor
+internal class DownlinkMethodProcessor(ILogger<DownlinkMethodProcessor> _logger, IOptions<Models.Methods> methodSettings, IPayloadFormatterCache _payloadFormatterCache, IMyriotaModuleAPI _myriotaModuleAPI) : IDownlinkMethodProcessor
 {
-   private readonly Models.AzureIoT _azureIoTSettings = azureIoTSettings.Value;
+   private readonly Models.Methods _methodSettings = methodSettings.Value;
 
    public async Task<MethodResponse> MethodHandler(MethodRequest methodRequest, object userContext)
    {
@@ -22,17 +22,17 @@ internal class DownlinkMethodProcessor(ILogger<DownlinkMethodProcessor> _logger,
 
          // Lookup payload formatter name, none specified use context one which is from device attributes or the default in configuration
          string payloadFormatterName;
-         if (_azureIoTSettings.Methods.TryGetValue(methodRequest.Name, out Models.Method? method) && !string.IsNullOrEmpty(method.Formatter))
+         if (_methodSettings.TryGetValue(methodRequest.Name, out Models.Method? method) && !string.IsNullOrEmpty(method.Formatter))
          {
             payloadFormatterName = method.Formatter;
 
-            _logger.LogInformation("Downlink- TerminalID:{TermimalId} RequestID:{requestId} Method formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
+            _logger.LogInformation("Downlink- TerminalID:{TerminalId} RequestID:{requestId} Method formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
          }
          else
          {
             payloadFormatterName = context.PayloadFormatterDownlink;
 
-            _logger.LogInformation("Downlink- TerminalID:{TermimalId} RequestID:{requestId} Context formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
+            _logger.LogInformation("Downlink- TerminalID:{TerminalId} RequestID:{requestId} Context formatter:{payloadFormatterName} ", context.TerminalId, requestId, payloadFormatterName);
          }
 
          // Display methodRequest.Data as Hex
@@ -93,10 +93,7 @@ internal class DownlinkMethodProcessor(ILogger<DownlinkMethodProcessor> _logger,
          // This "shouldn't" fail, but it could for invalid path to blob, timeout retrieving blob, payload formatter syntax error etc.
          IFormatterDownlink payloadFormatter = await _payloadFormatterCache.DownlinkGetAsync(payloadFormatterName);
 
-         if (methodJson is null)
-         {
-            methodJson = new JsonObject();
-         }
+         methodJson ??= [];
 
          // This also "shouldn't" fail, but the payload formatters can throw runtime exceptions like null reference, divide by zero, index out of range etc.
          byte[] payloadBytes = payloadFormatter.Evaluate(context.TerminalId, methodRequest.Name, methodJson, methodRequest.Data);
