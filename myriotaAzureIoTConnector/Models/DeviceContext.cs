@@ -12,7 +12,7 @@ public class DeviceConnectionContext
 
    public string PayloadFormatterDownlink { get; set; } = string.Empty;
 
-   public Dictionary<string, string> Attibutes { get; set; }
+   public Dictionary<string, string> Attributes { get; set; }
 
    public DeviceClient DeviceClient { get; set; }
 }

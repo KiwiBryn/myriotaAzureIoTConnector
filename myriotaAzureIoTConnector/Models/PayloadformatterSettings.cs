@@ -2,7 +2,7 @@
 //
 namespace devMobile.IoT.MyriotaAzureIoTConnector.Connector.Models;
 
- public class PayloadformatterSettings
+ public class PayloadFormatterSettings
  {
      public string UplinkContainer { get; set; } = string.Empty;
      public string UplinkFormatterDefault { get; set; } = string.Empty;
